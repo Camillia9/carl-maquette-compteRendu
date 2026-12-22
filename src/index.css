@@ -1,0 +1,232 @@
+/* ---------- Couleurs et polices (modifiables à un seul endroit) ---------- */
+:root {
+  --bg: #faf7f4;            /* fond crème */
+  --surface: #ffffff;       /* fond des deux blocs */
+  --border: #e7e0d8;        /* bordures discrètes */
+  --text: #2a2421;          /* texte principal, presque noir */
+  --text-muted: #675e57;    /* texte secondaire (contraste suffisant sur le crème) */
+  --sage: #c8e0a8;          /* vert sauge des boutons d'action */
+  --sage-hover: #b8d494;
+  --sage-dark: #3d6b2c;     /* vert foncé : contour de sélection au clavier */
+
+  --font-title: 'EB Garamond', Georgia, serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* Contour bien visible quand on navigue au clavier (et seulement au clavier) */
+:focus-visible {
+  outline: 3px solid var(--sage-dark);
+  outline-offset: 3px;
+}
+
+/* ---------- Section de démo ---------- */
+.demo {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+
+.demo h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  max-width: 18ch;
+}
+
+.demo-note {
+  display: inline-block;
+  margin: 16px 0 32px;
+  padding: 2px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* Mobile d'abord : une seule colonne, les blocs s'empilent */
+.demo-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* À partir d'une largeur de tablette : deux colonnes côte à côte */
+@media (min-width: 768px) {
+  .demo {
+    padding: 80px 24px;
+  }
+
+  .demo-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 22rem; /* évite que la page « saute » pendant que le texte apparaît */
+}
+
+.panel h2 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.panel h3 {
+  font-size: 1.3rem;
+  margin: 8px 0;
+}
+
+.panel h3 + p {
+  margin-top: 0;
+}
+
+.panel ul {
+  margin: 0 0 24px;
+  padding-left: 1.2rem;
+}
+
+.panel li {
+  margin-bottom: 6px;
+}
+
+.placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* La dictée : un texte parlé, mis en retrait avec un filet vert */
+.dictation {
+  margin: 20px 0 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--sage);
+  font-size: 1.05rem;
+}
+
+/* Chaque nouvelle ligne du compte rendu apparaît en douceur */
+.panel li,
+.panel h3,
+.panel h3 + p {
+  animation: fade-in 0.4s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Moins d'animations demandées dans les réglages de l'appareil : on coupe le fondu */
+@media (prefers-reduced-motion: reduce) {
+  .panel li,
+  .panel h3,
+  .panel h3 + p {
+    animation: none;
+  }
+}
+
+/* Texte caché à l'écran mais lu par les lecteurs d'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Boutons ---------- */
+.panel button,
+.cta {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Bouton secondaire (contour), comme « Se connecter » chez Carl */
+.panel button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--text);
+}
+
+.panel button:hover {
+  background: var(--bg);
+}
+
+.panel button[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Bouton principal (vert sauge), comme « Essayer Carl » */
+.cta {
+  margin-top: 32px;
+  background: var(--sage);
+  color: var(--text);
+  border: 1px solid var(--sage);
+}
+
+.cta:hover {
+  background: var(--sage-hover);
+}
+
+/* Sur mobile, le bouton principal prend toute la largeur : plus facile à toucher */
+@media (max-width: 767px) {
+  .cta {
+    display: block;
+    text-align: center;
+  }
+}
+
+/* ---------- Pied de page ---------- */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+footer p {
+  margin: 0;
+}
